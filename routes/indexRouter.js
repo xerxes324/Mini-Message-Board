@@ -18,7 +18,9 @@ const messages = [
       added : new Date()
     }
 ];
-  
+
+
+let temp = [];
 
 indexRouter.post("/new", (req,res)=>{
   messages.push({text: req.body.message, user: req.body.author , added:new Date()});
@@ -33,9 +35,24 @@ indexRouter.get("/new", (req,res)=>{
   res.render("form");
 })
 
-// indexRouter.get("/new/user",(req,res) =>{
-//   console.log('here');
-//   // res.render("messageView", {text : req.body.message, user:req.body.author, added: req.body.added})
-// })
+indexRouter.post("/new/user",(req,res) =>{
+  temp.push({user : req.body.user, text: req.body.text, date: req.body.date});
+  console.log(temp, "is the temp");
+  res.redirect("/new/user");
+})
+
+indexRouter.get("/new/user", ( req, res)=>{
+  if(temp.length > 0){
+    console.log(temp);
+    res.render("messageView", {temp : temp});
+    temp = [];
+  }
+
+  else{
+    res.redirect("/");
+  }
+  
+})
+
 
 module.exports = indexRouter;
