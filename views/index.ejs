@@ -1,0 +1,60 @@
+<html>
+    <head>
+        <title> Message Board </title>
+    </head>
+    <body>
+        <style>
+            *{
+                margin: 0;
+                padding: 0;
+            }
+            html,body{
+                background-color: black;
+                color: white;
+            }
+
+            h1{
+                text-align: center;
+                font-size: 50px;
+                
+            }
+
+            li{
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                font-size: 30px;
+            }
+
+            ul{
+                margin: 50px;
+            }
+
+            a{
+                padding: 30px;
+                display:flex;
+                justify-content: center;
+                font-size: 25px;
+                color: white;
+            }
+            a:hover{
+                cursor: pointer;
+                color: greenyellow;
+            }
+            
+        </style>
+
+        <h1><u> <%= title %></u> </h1>    
+        <a href = "/new"> Add New Message </a>
+        <% messages.forEach((msg)=>{ %>
+            <ul>
+                <li> User : <%= msg.user %> </li>
+                <li> Text : <%= msg.text %></li>
+                <li> Date : <%= msg.added %>  </li>
+            </ul> 
+            <!-- <a href = "/new/user"> View message </a> -->
+        <% }) %> 
+
+    </body>
+</html>

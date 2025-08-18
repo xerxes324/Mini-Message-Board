@@ -1,0 +1,66 @@
+<html>
+    <head>
+        <title> Forms </title>
+    </head>
+    <body>
+
+        <style>
+            *{
+                margin: 0;
+                padding: 0;
+            }
+
+            html,body{
+                min-height: 100vh;
+                background-color: rgb(146, 145, 145);
+            }
+
+            .messageForm{
+                padding: 30px;
+                display: flex;
+                flex-direction: column;
+                background-color: greenyellow;
+                justify-content: center;
+                align-items: center;
+                justify-self: center;
+                width: 20%;
+                gap: 15px;  
+            }
+
+            .formHeader{
+                text-align: center; 
+                background-color: rgb(46, 46, 49);
+                padding: 40px;
+                color: white;
+                margin-bottom: 50px;
+            }
+            button{
+                font-size: 30px;
+            }
+
+            label{
+                font-size: 30px;
+            }
+            
+            input{
+                font-size: 20px;
+            }
+            input:hover{
+                background-color: gray;
+            }
+
+        </style>
+
+        <h1 class = "formHeader"> Messages </h1>
+        
+        <form class = "messageForm"method="POST" action="/new">
+            <label for  = "author"> Author's Name :</label>
+            <input name = "author" id = "author" type="text" required>
+
+            <label for = "message"> Message: </label>
+            <input name = "message" id = "message" type="text" required>
+            
+            <button > Submit :) </button>
+        </form>
+    </body>
+</html>
