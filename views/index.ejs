@@ -42,6 +42,18 @@
                 cursor: pointer;
                 color: greenyellow;
             }
+            form{
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            button{
+                font-size: 25px;
+                width: 15rem;
+            }
+            button:hover{
+                background-color: greenyellow;
+            }
             
         </style>
 
@@ -53,7 +65,13 @@
                 <li> Text : <%= msg.text %></li>
                 <li> Date : <%= msg.added %>  </li>
             </ul> 
-            <!-- <a href = "/new/user"> View message </a> -->
+            <form method="post" action="/new/user">
+                <input value="<%= msg.user %>" type = "hidden" name="user">
+                <input value = "<%= msg.text %>" type = "hidden" name = "text">
+                <input value="<%= msg.added%>" type = "hidden" name = "date">
+                <button> View Message </button>   
+            </form>
+             
         <% }) %> 
 
     </body>
